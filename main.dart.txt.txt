@@ -1,0 +1,51 @@
+// Dart Temperature Converter
+
+// Function to convert Celsius to Fahrenheit
+double celsiusToFahrenheit(double celsius) {
+  // Formula: F = (C × 9/5) + 32
+  return (celsius * 9 / 5) + 32;
+}
+
+// Function to convert Fahrenheit to Celsius
+double fahrenheitToCelsius(double fahrenheit) {
+  // Formula: C = (F - 32) × 5/9
+  return (fahrenheit - 32) * 5 / 9;
+}
+
+// Function to describe weather based on Celsius temperature
+void describeWeather(double celsius) {
+  String description;
+  String activity;
+
+  // Control flow to determine weather description
+  if (celsius <= 25) {
+    description = "Warm and pleasant";
+    activity = "Great weather for outdoor activities!";
+  } else if (celsius > 25 && celsius < 35) {
+    description = "Hot";
+    activity = "Stay hydrated and avoid strenuous activity.";
+  } else {
+    description = "Extremely hot";
+    activity = "Avoid outdoor activities during peak hours!";
+  }
+
+  print('${celsius.toStringAsFixed(1)}°C: $description - $activity');
+}
+
+void main() {
+  print("=== Temperature Converter ===");
+
+  // Celsius to Fahrenheit
+  double celsius = 25;
+  double fahrenheit = celsiusToFahrenheit(celsius);
+  print("${celsius.toStringAsFixed(1)}°C = ${fahrenheit.toStringAsFixed(1)}°F");
+
+  // Fahrenheit to Celsius
+  fahrenheit = 100;
+  celsius = fahrenheitToCelsius(fahrenheit);
+  print("${fahrenheit.toStringAsFixed(1)}°F = ${celsius.toStringAsFixed(1)}°C");
+
+  // Describe weather
+  describeWeather(25.0);
+  describeWeather(37.8);
+}
